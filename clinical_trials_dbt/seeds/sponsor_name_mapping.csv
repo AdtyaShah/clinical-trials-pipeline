@@ -1,0 +1,28 @@
+raw_name_contains,canonical_sponsor_name,canonical_sponsor_type
+merck healthcare kgaa,Merck KGaA (Germany),pharma_major
+merck kgaa,Merck KGaA (Germany),pharma_major
+merckle,Merck KGaA (Germany),pharma_major
+merck sharp & dohme,Merck & Co. (US),pharma_major
+merck & co,Merck & Co. (US),pharma_major
+pfizer,Pfizer,pharma_major
+wyeth,Pfizer,pharma_major
+seagen,Pfizer,pharma_major
+array biopharma,Pfizer,pharma_major
+hospira,Pfizer,pharma_major
+novartis,Novartis,pharma_major
+astrazeneca,AstraZeneca,pharma_major
+hoffmann-la roche,Roche,pharma_major
+novo nordisk,Novo Nordisk,pharma_major
+eli lilly,Eli Lilly,pharma_major
+glaxosmithkline,GlaxoSmithKline,pharma_major
+gsk,GlaxoSmithKline,pharma_major
+bristol-myers squibb,Bristol-Myers Squibb,pharma_major
+sanofi,Sanofi,pharma_major
+bayer,Bayer,pharma_major
+boehringer ingelheim,Boehringer Ingelheim,pharma_major
+national cancer institute,National Cancer Institute (NCI),nih
+"national heart, lung",National Heart Lung and Blood Institute (NHLBI),nih
+m.d. anderson,MD Anderson Cancer Center,academic_medical
+memorial sloan kettering,Memorial Sloan Kettering Cancer Center,academic_medical
+mayo clinic,Mayo Clinic,academic_medical
+dana-farber,Dana-Farber Cancer Institute,academic_medical

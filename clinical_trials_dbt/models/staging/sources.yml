@@ -1,0 +1,12 @@
+version: 2
+
+sources:
+  - name: raw_clinical_trials
+    database: round-pen-503611-k3
+    schema: clinical_trials_raw
+    tables:
+      - name: raw_studies_diabetes
+      - name: raw_studies_oncology
+      - name: raw_studies_cardiovascular
+      - name: raw_studies_alzheimer
+      - name: raw_studies_autoimmune

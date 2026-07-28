@@ -1,0 +1,84 @@
+version: 2
+
+models:
+  - name: fct_studies
+    description: "One row per unique clinical trial (grain: study)"
+    columns:
+      - name: nct_id
+        description: "Unique trial identifier"
+        tests:
+          - unique
+          - not_null
+      - name: overall_status
+        tests:
+          - accepted_values:
+              arguments:
+                values:
+                  - COMPLETED
+                  - UNKNOWN
+                  - RECRUITING
+                  - TERMINATED
+                  - ACTIVE_NOT_RECRUITING
+                  - NOT_YET_RECRUITING
+                  - WITHDRAWN
+                  - ENROLLING_BY_INVITATION
+                  - SUSPENDED
+                  - NO_LONGER_AVAILABLE
+                  - AVAILABLE
+                  - APPROVED_FOR_MARKETING
+                  - TEMPORARILY_NOT_AVAILABLE
+          - relationships:
+              to: ref('dim_status')
+              field: status_name
+      - name: primary_phase
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_phase')
+              field: phase_name
+      - name: enrollment_count
+        tests:
+          - dbt_utils.accepted_range:
+              min_value: 0
+              inclusive: true
+
+  - name: fct_interventions
+    description: "One row per study-per-intervention"
+    columns:
+      - name: nct_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('fct_studies')
+              field: nct_id
+
+  - name: fct_locations
+    description: "One row per study-per-location"
+    columns:
+      - name: nct_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('fct_studies')
+              field: nct_id
+
+  - name: dim_status
+    columns:
+      - name: status_name
+        tests:
+          - unique
+          - not_null
+
+  - name: dim_phase
+    columns:
+      - name: phase_name
+        tests:
+          - unique
+          - not_null
+
+  - name: dim_sponsor
+    columns:
+      - name: sponsor_name
+        tests:
+          - unique
+          - not_null

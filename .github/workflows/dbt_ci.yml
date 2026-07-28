@@ -1,0 +1,64 @@
+name: dbt CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+jobs:
+  dbt_build_and_test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dbt
+        run: |
+          pip install dbt-bigquery
+
+      - name: Write service account key from secret
+        run: |
+          echo '${{ secrets.GCP_SERVICE_ACCOUNT_KEY }}' > $GITHUB_WORKSPACE/gcp-key.json
+
+      - name: Write dbt profiles.yml
+        run: |
+          mkdir -p ~/.dbt
+          cat <<EOF > ~/.dbt/profiles.yml
+          clinical_trials_dbt:
+            outputs:
+              dev:
+                type: bigquery
+                method: service-account
+                project: round-pen-503611-k3
+                dataset: clinical_trials_analytics
+                threads: 4
+                keyfile: $GITHUB_WORKSPACE/gcp-key.json
+                location: asia-south1
+                job_execution_timeout_seconds: 300
+                job_retries: 1
+                priority: interactive
+            target: dev
+          EOF
+
+      - name: Install dbt packages
+        working-directory: clinical_trials_dbt
+        run: dbt deps
+
+      - name: Seed reference data
+        working-directory: clinical_trials_dbt
+        run: dbt seed
+
+      - name: Run dbt build (models + tests)
+        working-directory: clinical_trials_dbt
+        run: dbt build
+
+      - name: Clean up key file
+        if: always()
+        run: rm -f $GITHUB_WORKSPACE/gcp-key.json

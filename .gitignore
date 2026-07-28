@@ -1,0 +1,18 @@
+# sectrets 
+.env
+service-account-key.json
+
+# raw data dumps
+extraction/raw_data/
+extraction/logs/
+
+# python 
+venv/
+__pycache__/
+*.pyc
+
+#dbt
+target/
+dbt_packages/
+logs/
+ 

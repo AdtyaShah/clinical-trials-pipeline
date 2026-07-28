@@ -1,0 +1,42 @@
+unit_tests:
+  - name: test_sponsor_rollup_merck_us_subsidiary
+    description: "A Merck US subsidiary should roll up to the canonical Merck & Co. (US) name"
+    model: int_studies_sponsor_resolved
+    given:
+      - input: ref('stg_studies')
+        rows:
+          - {nct_id: "NCT_TEST_001", lead_sponsor_name: "ArQule, Inc., a subsidiary of Merck Sharp & Dohme LLC"}
+      - input: ref('sponsor_name_mapping')
+        rows:
+          - {raw_name_contains: "merck sharp & dohme", canonical_sponsor_name: "Merck & Co. (US)", canonical_sponsor_type: "pharma_major"}
+    expect:
+      rows:
+        - {nct_id: "NCT_TEST_001", lead_sponsor_name_canonical: "Merck & Co. (US)"}
+
+  - name: test_sponsor_no_false_match_rochester
+    description: "University of Rochester should NOT be rolled up to Roche despite substring overlap"
+    model: int_studies_sponsor_resolved
+    given:
+      - input: ref('stg_studies')
+        rows:
+          - {nct_id: "NCT_TEST_002", lead_sponsor_name: "University of Rochester"}
+      - input: ref('sponsor_name_mapping')
+        rows:
+          - {raw_name_contains: "hoffmann-la roche", canonical_sponsor_name: "Roche", canonical_sponsor_type: "pharma_major"}
+    expect:
+      rows:
+        - {nct_id: "NCT_TEST_002", lead_sponsor_name_canonical: "University of Rochester"}
+
+  - name: test_sponsor_unmapped_passthrough
+    description: "A sponsor with no mapping match should pass through unchanged"
+    model: int_studies_sponsor_resolved
+    given:
+      - input: ref('stg_studies')
+        rows:
+          - {nct_id: "NCT_TEST_003", lead_sponsor_name: "Some Random Biotech Inc."}
+      - input: ref('sponsor_name_mapping')
+        rows:
+          - {raw_name_contains: "merck sharp & dohme", canonical_sponsor_name: "Merck & Co. (US)", canonical_sponsor_type: "pharma_major"}
+    expect:
+      rows:
+        - {nct_id: "NCT_TEST_003", lead_sponsor_name_canonical: "Some Random Biotech Inc."}
